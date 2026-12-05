@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Visit Logs shuvo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background-color: #030305;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Surface */
+    .glass-card {
+      background: rgba(18, 18, 24, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 12px 40px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Animated Gradient Border for Active/Modal Elements */
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(99, 102, 241, 0.4); }
+      50% { border-color: rgba(16, 185, 129, 0.4); }
+    }
+    .animate-border-glow {
+      animation: borderGlow 4s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030305; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-indigo-600/15 blur-[130px] rounded-full"></div>
+    <div class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-emerald-500/10 blur-[130px] rounded-full"></div>
+  </div>
+
+  <!-- Top Navbar -->
+  <nav class="sticky top-0 z-30 border-b border-white/[0.06] bg-[#030305]/80 backdrop-blur-xl">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px]">
+          <div class="w-full h-full bg-[#09090d] rounded-[11px] flex items-center justify-center">
+            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white">Site<span class="text-indigo-400">Logs</span></span>
+          <span class="hidden sm:inline-block text-xs text-zinc-500 ml-2 border-l border-zinc-800 pl-2">Field Inspection Archive</span>
+        </div>
+      </div>
+
+      <!-- Subtle Admin Status Indicator (Only visible when unlocked) -->
+      <div id="adminBadge" class="hidden items-center gap-2">
+        <button id="openAdminFromBadge" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          + নতুন ভিজিট
+        </button>
+        <button id="logoutAdminBtn" title="Lock Admin Mode" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-white/5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1">
+    
+    <!-- Hero & Stats Section -->
+    <header class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400 mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            লাইভ প্রজেক্ট ও সাইট পরিদর্শন ডায়েরি
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            Site Visit <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Records</span>
+          </h1>
+          <p class="text-sm text-zinc-400 mt-2 max-w-xl leading-relaxed">
+            বিভিন্ন তারিখে পরিদর্শন করা প্রজেক্ট সাইটের কাজের অগ্রগতি, পর্যবেক্ষণ এবং গুরুত্বপূর্ণ নোটসমূহ।
+          </p>
+        </div>
+
+        <!-- Mini Stats Cards -->
+        <div class="flex items-center gap-3">
+          <div class="glass-card px-4 py-3 rounded-2xl min-w-[110px]">
+            <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">মোট ভিজিট</p>
+            <p id="totalVisitsCount" class="text-xl sm:text-2xl font-bold text-white mt-0.5">0</p>
+          </div>
+          <div class="glass-card px-4 py-3 rounded-2xl min-w-[130px]">
+            <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">সর্বশেষ ভিজিট</p>
+            <p id="latestVisitDate" class="text-sm sm:text-base font-semibold text-indigo-300 mt-1.5">--</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Filter Bar -->
+      <div class="mt-8 relative">
+        <svg class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="সাইটের নাম, তারিখ বা কাজের বিবরণ দিয়ে খুঁজুন..."
+          class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500/60 focus:bg-white/[0.05] transition" />
+      </div>
+    </header>
+
+    <!-- Timeline / Feed Section -->
+    <main>
+      <!-- Skeleton Loading -->
+      <div id="loading" class="space-y-4">
+        <div class="glass-card rounded-2xl p-6 animate-pulse">
+          <div class="h-4 w-28 bg-white/10 rounded mb-3"></div>
+          <div class="h-6 w-2/3 bg-white/10 rounded mb-3"></div>
+          <div class="h-4 w-full bg-white/5 rounded"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 animate-pulse">
+          <div class="h-4 w-28 bg-white/10 rounded mb-3"></div>
+          <div class="h-6 w-1/2 bg-white/10 rounded mb-3"></div>
+          <div class="h-4 w-5/6 bg-white/5 rounded"></div>
+        </div>
+      </div>
+
+      <!-- Cards List -->
+      <div id="visitsContainer" class="relative space-y-5"></div>
+    </main>
+  </div>
+
+  <!-- Minimalist Footer with Discreet Admin Trigger -->
+  <footer class="border-t border-white/[0.06] py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-zinc-500">
+      <p>© <span id="currentYear"></span>{shuvo} SiteLogs Archive. All rights reserved.</p>
+      
+      <!-- Discreet Lock Icon Trigger (Ctrl + Shift + A also works) -->
+      <button id="secretAdminTrigger" title="System Access"
+        class="p-2 rounded-lg text-zinc-600 hover:text-zinc-300 hover:bg-white/[0.04] transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Hidden Admin Modal (Popup) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card animate-border-glow w-full max-w-lg rounded-2xl p-6 sm:p-7 relative">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          <h2 class="text-lg font-bold text-white">{shuvo} অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+        </div>
+        <button id="closeModalBtn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Upload Form -->
+      <form id="visitForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">সাইটের নাম</label>
+            <input type="text" id="siteName" required placeholder="যেমন: গুলশান টাওয়ার প্রজেক্ট"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">ভিজিটের তারিখ</label>
+            <input type="date" id="visitDate" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">কাজের বিবরণ (Description)</label>
+          <textarea id="description" rows="4" required placeholder="সাইটের বর্তমান কাজের অবস্থা, ম্যাটেরিয়াল চেকিং বা গুরুত্বপূর্ণ নোট লিখুন..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">অ্যাডমিন সিক্রেট পাসওয়ার্ড</label>
+          <input type="password" id="adminSecret" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition" />
+        </div>
+
+        <p id="statusMsg" class="text-xs hidden font-medium"></p>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelModalBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+            বাতিল
+          </button>
+          <button type="submit" id="submitBtn"
+            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition">
+            রেকর্ড আপলোড করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
