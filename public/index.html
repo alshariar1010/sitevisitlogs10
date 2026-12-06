@@ -1,84 +1,94 @@
 <!DOCTYPE html>
-<html lang="bn" class="dark scroll-smooth">
+<html lang="bn" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site Visit Logs shuvo</title>
+  <title>Site Visit Logs</title>
+  <meta name="theme-color" content="#0a0a0b" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0a0a0b; --surface: #111113; --ink: #f4f4f5;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #818cf8; /* the only accent */
+      color-scheme: dark;
+    }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      background-color: #030305;
-      color: #f4f4f5;
-      overflow-x: hidden;
+      font-family: 'Inter', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+      background-color: var(--bg); color: var(--ink); line-height: 1.75;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
     }
+    .heading { letter-spacing: -0.02em; line-height: 1.2; }
 
-    /* Glassmorphism Surface */
-    .glass-card {
-      background: rgba(18, 18, 24, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-    }
+    .card { background: var(--surface); border: 1px solid var(--line); transition: border-color 0.2s ease; }
+    .card:hover { border-color: rgba(255, 255, 255, 0.2); }
 
-    .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.35);
-      box-shadow: 0 12px 40px rgba(79, 70, 229, 0.12);
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Animated Gradient Border for Active/Modal Elements */
-    @keyframes borderGlow {
-      0%, 100% { border-color: rgba(99, 102, 241, 0.4); }
-      50% { border-color: rgba(16, 185, 129, 0.4); }
-    }
-    .animate-border-glow {
-      animation: borderGlow 4s infinite ease-in-out;
-    }
+    .love-btn.liked { color: var(--accent) !important; background: rgba(129, 140, 248, 0.12) !important; border-color: rgba(129, 140, 248, 0.35) !important; }
+    .love-btn.liked svg { fill: currentColor; }
+    @keyframes heartPop { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+    .love-btn.pop svg { animation: heartPop 0.32s ease-out; }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #030305; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    .btn { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+    .btn:active { transform: scale(0.97); }
+
+    .focus-ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18); }
+
+    #toast { background: #f4f4f5; color: #0a0a0b; transition: opacity 0.25s ease, transform 0.25s ease; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.toast-error { background: #ef4444; color: #fff; }
+
+    @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+    #adminModal > div { animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; border: 2px solid var(--bg); }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    ::selection { background: rgba(129, 140, 248, 0.35); color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between relative selection:bg-indigo-500/30 selection:text-indigo-200">
-
-  <!-- Ambient Background Glows -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-indigo-600/15 blur-[130px] rounded-full"></div>
-    <div class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-emerald-500/10 blur-[130px] rounded-full"></div>
-  </div>
+<body class="min-h-screen flex flex-col">
 
   <!-- Top Navbar -->
-  <nav class="sticky top-0 z-30 border-b border-white/[0.06] bg-[#030305]/80 backdrop-blur-xl">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 p-[1px]">
-          <div class="w-full h-full bg-[#09090d] rounded-[11px] flex items-center justify-center">
-            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <span class="font-bold text-base sm:text-lg tracking-tight text-white">Site<span class="text-indigo-400">Logs</span></span>
-          <span class="hidden sm:inline-block text-xs text-zinc-500 ml-2 border-l border-zinc-800 pl-2">Field Inspection Archive</span>
-        </div>
-      </div>
+  <nav class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0a0b]/80 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 group focus-ring rounded-md">
+        <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-900 text-[11px] font-semibold flex items-center justify-center transition-transform duration-200 group-hover:rotate-[-6deg]">S</span>
+        <span class="heading font-semibold text-[15px] text-slate-50">SiteLogs</span>
+      </a>
 
-      <!-- Subtle Admin Status Indicator (Only visible when unlocked) -->
+      <!-- Admin controls (visible only when unlocked) -->
       <div id="adminBadge" class="hidden items-center gap-2">
-        <button id="openAdminFromBadge" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          + নতুন ভিজিট
+        <button id="openAdminFromBadge" class="btn focus-ring text-[13px] font-medium px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 hover:bg-white">
+          নতুন পোস্ট
         </button>
-        <button id="logoutAdminBtn" title="Lock Admin Mode" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-white/5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="logoutAdminBtn" title="অ্যাডমিন মোড বন্ধ করুন" aria-label="অ্যাডমিন মোড বন্ধ করুন"
+          class="btn focus-ring p-2 rounded-lg text-slate-500 hover:text-white hover:bg-white/[0.06]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
         </button>
@@ -87,76 +97,80 @@
   </nav>
 
   <!-- Main Content -->
-  <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1">
-    
-    <!-- Hero & Stats Section -->
-    <header class="mb-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+  <div class="max-w-3xl w-full mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-20 flex-1">
+
+    <header class="mb-12">
+      <h1 class="heading text-3xl sm:text-[40px] font-semibold text-slate-50">সাইট ভিজিট লগ</h1>
+      <p class="text-[15px] sm:text-base text-slate-400 mt-4 max-w-xl leading-7">
+        প্রতিটি পরিদর্শনের তারিখ, পর্যবেক্ষণ ও নোট এক জায়গায়। সবচেয়ে নতুনটি সবার আগে।
+      </p>
+
+      <!-- Stats -->
+      <dl class="mt-8 flex items-center gap-8 text-sm">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400 mb-3">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            লাইভ প্রজেক্ট ও সাইট পরিদর্শন ডায়েরি
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            Site Visit <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Records</span>
-          </h1>
-          <p class="text-sm text-zinc-400 mt-2 max-w-xl leading-relaxed">
-            বিভিন্ন তারিখে পরিদর্শন করা প্রজেক্ট সাইটের কাজের অগ্রগতি, পর্যবেক্ষণ এবং গুরুত্বপূর্ণ নোটসমূহ।
-          </p>
+          <dt class="text-xs text-slate-400">মোট পোস্ট</dt>
+          <dd id="totalVisitsCount" class="heading text-xl font-semibold text-slate-50 mt-0.5 tabular-nums">0</dd>
         </div>
-
-        <!-- Mini Stats Cards -->
-        <div class="flex items-center gap-3">
-          <div class="glass-card px-4 py-3 rounded-2xl min-w-[110px]">
-            <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">মোট ভিজিট</p>
-            <p id="totalVisitsCount" class="text-xl sm:text-2xl font-bold text-white mt-0.5">0</p>
-          </div>
-          <div class="glass-card px-4 py-3 rounded-2xl min-w-[130px]">
-            <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">সর্বশেষ ভিজিট</p>
-            <p id="latestVisitDate" class="text-sm sm:text-base font-semibold text-indigo-300 mt-1.5">--</p>
-          </div>
+        <div class="w-px h-9 bg-white/10"></div>
+        <div>
+          <dt class="text-xs text-slate-400">সর্বশেষ আপডেট</dt>
+          <dd id="latestVisitDate" class="heading text-xl font-semibold text-slate-50 mt-0.5 tabular-nums">--</dd>
         </div>
-      </div>
+      </dl>
 
-      <!-- Search Filter Bar -->
-      <div class="mt-8 relative">
-        <svg class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- Search -->
+      <div class="mt-10 relative">
+        <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input type="text" id="searchInput" placeholder="সাইটের নাম, তারিখ বা কাজের বিবরণ দিয়ে খুঁজুন..."
-          class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500/60 focus:bg-white/[0.05] transition" />
+        <input type="text" id="searchInput" placeholder="শিরোনাম, লেখক, তারিখ বা বিবরণ খুঁজুন"
+          class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 hover:border-white/20 text-sm text-slate-50 placeholder-slate-500 transition-colors duration-150" />
       </div>
+    
+      <!-- Category filter -->
+      <div id="categoryFilter" class="mt-4 -mx-5 px-5 sm:mx-0 sm:px-0 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Category"></div>
     </header>
 
-    <!-- Timeline / Feed Section -->
+    <!-- Feed -->
     <main>
-      <!-- Skeleton Loading -->
+      <!-- Loading skeleton -->
       <div id="loading" class="space-y-4">
-        <div class="glass-card rounded-2xl p-6 animate-pulse">
-          <div class="h-4 w-28 bg-white/10 rounded mb-3"></div>
-          <div class="h-6 w-2/3 bg-white/10 rounded mb-3"></div>
-          <div class="h-4 w-full bg-white/5 rounded"></div>
+        <div class="card rounded-xl p-6 animate-pulse">
+          <div class="h-3 w-24 bg-white/5 rounded mb-4"></div>
+          <div class="h-5 w-1/2 bg-white/5 rounded mb-4"></div>
+          <div class="h-3 w-full bg-white/5 rounded mb-2"></div>
+          <div class="h-3 w-4/5 bg-white/5 rounded"></div>
         </div>
-        <div class="glass-card rounded-2xl p-6 animate-pulse">
-          <div class="h-4 w-28 bg-white/10 rounded mb-3"></div>
-          <div class="h-6 w-1/2 bg-white/10 rounded mb-3"></div>
-          <div class="h-4 w-5/6 bg-white/5 rounded"></div>
+        <div class="card rounded-xl p-6 animate-pulse">
+          <div class="h-3 w-24 bg-white/5 rounded mb-4"></div>
+          <div class="h-5 w-2/5 bg-white/5 rounded mb-4"></div>
+          <div class="h-3 w-full bg-white/5 rounded mb-2"></div>
+          <div class="h-3 w-3/5 bg-white/5 rounded"></div>
         </div>
       </div>
 
-      <!-- Cards List -->
-      <div id="visitsContainer" class="relative space-y-5"></div>
+      <!-- Single post bar (shared link view) -->
+      <div id="singleBar" class="hidden mb-6">
+        <a href="/" class="btn focus-ring inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 px-3 py-1.5 rounded-lg">
+          <span aria-hidden="true">←</span> সব ভিজিট
+        </a>
+      </div>
+
+      <div id="visitsContainer" class="space-y-4"></div>
+
+      <!-- Pagination -->
+      <nav id="pagination" class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label="পেজ নেভিগেশন"></nav>
     </main>
   </div>
 
-  <!-- Minimalist Footer with Discreet Admin Trigger -->
-  <footer class="border-t border-white/[0.06] py-6 mt-12">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-zinc-500">
-      <p>© <span id="currentYear"></span>{shuvo} SiteLogs Archive. All rights reserved.</p>
-      
-      <!-- Discreet Lock Icon Trigger (Ctrl + Shift + A also works) -->
-      <button id="secretAdminTrigger" title="System Access"
-        class="p-2 rounded-lg text-zinc-600 hover:text-zinc-300 hover:bg-white/[0.04] transition">
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between text-xs text-slate-500">
+      <p>© <span id="currentYear"></span> SiteLogs</p>
+
+      <!-- Admin trigger (Ctrl + Shift + A also works) -->
+      <button id="secretAdminTrigger" title="অ্যাডমিন" aria-label="অ্যাডমিন"
+        class="btn focus-ring p-2 rounded-lg text-slate-600 hover:text-slate-300 hover:bg-white/[0.06]">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
@@ -164,66 +178,76 @@
     </div>
   </footer>
 
-  <!-- Hidden Admin Modal (Popup) -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-card animate-border-glow w-full max-w-lg rounded-2xl p-6 sm:p-7 relative">
-      
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-          <h2 class="text-lg font-bold text-white">{shuvo} অ্যাডমিন কন্ট্রোল প্যানেল</h2>
-        </div>
-        <button id="closeModalBtn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition">
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-[#111113] border border-white/10 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl p-6 sm:p-8 relative" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="modalTitle" class="heading text-lg font-semibold text-slate-50">নতুন পোস্ট যোগ করুন</h2>
+        <button id="closeModalBtn" aria-label="বন্ধ করুন"
+          class="btn focus-ring p-1.5 -mr-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-white/[0.06]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Upload Form -->
-      <form id="visitForm" class="space-y-4">
+      <form id="visitForm" class="space-y-5">
+        <div>
+          <label for="authorName" class="block text-[13px] font-medium text-slate-200 mb-1.5">লেখকের নাম</label>
+          <input type="text" id="authorName" required maxlength="60" autocomplete="name" placeholder="আপনার নাম"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm text-slate-50 placeholder-slate-500 transition" />
+        </div>
+
+        <div>
+          <span class="block text-[13px] font-medium text-slate-200 mb-2">ক্যাটাগরি</span>
+          <div id="categoryPicker" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Category"></div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1.5">সাইটের নাম</label>
-            <input type="text" id="siteName" required placeholder="যেমন: গুলশান টাওয়ার প্রজেক্ট"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition" />
+            <label for="siteName" class="block text-[13px] font-medium text-slate-200 mb-1.5">শিরোনাম</label>
+            <input type="text" id="siteName" required placeholder="যেমন: গুলশান টাওয়ার পরিদর্শন"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm text-slate-50 placeholder-slate-500 transition" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1.5">ভিজিটের তারিখ</label>
+            <label for="visitDate" class="block text-[13px] font-medium text-slate-200 mb-1.5">তারিখ</label>
             <input type="date" id="visitDate" required
-              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition" />
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm text-slate-50 transition" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">কাজের বিবরণ (Description)</label>
-          <textarea id="description" rows="4" required placeholder="সাইটের বর্তমান কাজের অবস্থা, ম্যাটেরিয়াল চেকিং বা গুরুত্বপূর্ণ নোট লিখুন..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition"></textarea>
+          <label for="description" class="block text-[13px] font-medium text-slate-200 mb-1.5">বিবরণ</label>
+          <textarea id="description" rows="4" required placeholder="কাজ কতদূর এগোল, কী দেখলেন, কী ঠিক করতে হবে…"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm leading-7 text-slate-50 placeholder-slate-500 transition resize-y"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">অ্যাডমিন সিক্রেট পাসওয়ার্ড</label>
+          <label for="adminSecret" class="block text-[13px] font-medium text-slate-200 mb-1.5">অ্যাডমিন পাসওয়ার্ড</label>
           <input type="password" id="adminSecret" required placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition" />
+            class="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-sm text-slate-50 placeholder-slate-500 transition" />
         </div>
 
-        <p id="statusMsg" class="text-xs hidden font-medium"></p>
+        <p id="statusMsg" class="text-[13px] hidden font-medium"></p>
 
-        <div class="pt-2 flex items-center justify-end gap-3">
+        <div class="pt-1 flex items-center justify-end gap-2">
           <button type="button" id="cancelModalBtn"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+            class="btn focus-ring px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06]">
             বাতিল
           </button>
           <button type="submit" id="submitBtn"
-            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition">
-            রেকর্ড আপলোড করুন
+            class="btn focus-ring px-5 py-2 rounded-lg bg-slate-100 hover:bg-white text-sm font-medium text-slate-900 disabled:opacity-60 disabled:cursor-not-allowed">
+            সংরক্ষণ করুন
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 z-[60] px-4 py-2.5 rounded-lg text-sm font-medium pointer-events-none"></div>
+
+  <script src="/app.js"></script>
 </body>
 </html>
